@@ -1,0 +1,198 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+  # v8 147.4+ prebuilts are compiled for macOS 12.0+; we pick 13.0 so the
+  # macOS link target outranks the v8 object file deployment target and the
+  # binary itself ships a modern macOS minimum (Ventura / Oct 2022). Ignored
+  # on Linux and Windows jobs.
+  MACOSX_DEPLOYMENT_TARGET: "13.0"
+
+jobs:
+  installers:
+    name: Installer verification
+    uses: ./.github/workflows/installer-tests.yml
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: ./.github/actions/fetch-v8
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: ./.github/actions/fetch-v8
+      - name: Build all binaries (needed for integration tests)
+        run: cargo build --locked --workspace
+      - name: Run tests
+        run: cargo test --locked --workspace --verbose
+
+  doc-consistency:
+    name: Documentation consistency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required files exist
+        run: |
+          for f in SECURITY.md CONTRIBUTING.md ROADMAP.md CHANGELOG.md UPGRADE.md; do
+            [ -f "$f" ] || { echo "MISSING: $f"; exit 1; }
+          done
+      - name: Check README references
+        run: |
+          grep -q "SECURITY.md" README.md || { echo "README missing SECURITY.md link"; exit 1; }
+          grep -q "alewo-hub doctor" README.md || { echo "README missing doctor reference"; exit 1; }
+      - name: Check examples exist
+        run: |
+          [ -d examples ] || { echo "MISSING: examples/"; exit 1; }
+          JS_COUNT=$(find examples -name "*.js" | wc -l | tr -d ' ')
+          [ "$JS_COUNT" -ge 7 ] || { echo "Expected >=7 JS examples, found $JS_COUNT"; exit 1; }
+      - name: Check example headers
+        run: |
+          for f in examples/*.js; do
+            grep -q "@prompt" "$f" || { echo "$f missing @prompt"; exit 1; }
+            grep -q "@features" "$f" || { echo "$f missing @features"; exit 1; }
+          done
+      - name: Scan for credential patterns
+        run: |
+          # Scan for realistic API keys (20+ char) in source and config files.
+          # Short test fixtures (sk-123, sk-secret-12345) are allowed in test code.
+          ! grep -rn "sk-[a-zA-Z0-9]\{20,\}" --include="*.rs" --include="*.toml" . \
+            || { echo "Possible hardcoded API key found"; exit 1; }
+
+  example-validation:
+    name: Example validation
+    runs-on: ubuntu-latest
+    needs: [lint]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: ./.github/actions/fetch-v8
+      - name: Run example validation tests
+        run: cargo test --locked -p alewo-sandbox --test example_validation
+
+  minimal-build:
+    name: Minimal build (no default features)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: ./.github/actions/fetch-v8
+      - name: Build with no default features
+        run: cargo build --locked --workspace --no-default-features
+      - name: Test with no default features
+        run: cargo test --locked --workspace --no-default-features
+      - name: Test minimal sandbox without workspace feature unification
+        run: cargo test --locked -p alewo-sandbox --lib --no-default-features
+
+  doctor-smoke:
+    name: Doctor smoke test
+    runs-on: ubuntu-latest
+    needs: [test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: ./.github/actions/fetch-v8
+      - name: Build release binary
+        run: cargo build --locked --release -p alewo-hub
+      - name: Create minimal test config
+        run: |
+          cat > /tmp/alewo-doctor-test.toml <<'EOF'
+          [sandbox]
+          timeout_secs = 5
+          max_heap_mb = 64
+          EOF
+      - name: Run doctor with JSON output
+        run: |
+          ./target/release/alewo-hub doctor --json --config /tmp/alewo-doctor-test.toml | tee /tmp/doctor-output.json
+          # Verify JSON is valid
+          python3 -c "import json; d=json.load(open('/tmp/doctor-output.json')); assert d['schema_version']==1; print(f'Doctor: {d[\"summary\"]}')"
+
+  run-examples:
+    name: Run examples against test server
+    runs-on: ubuntu-latest
+    needs: [test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: ./.github/actions/fetch-v8
+      - name: Build all binaries
+        run: cargo build --locked --release --workspace
+      - name: Create test config with alewo-test-server
+        run: |
+          cat > /tmp/alewo-run-test.toml <<EOF
+          [servers.test]
+          command = "$(pwd)/target/release/alewo-test-server"
+          transport = "stdio"
+          timeout_secs = 10
+          [sandbox]
+          timeout_secs = 5
+          max_heap_mb = 64
+          execution_mode = "child_process"
+          EOF
+      - name: Verify chained calls through the child-process sandbox
+        run: |
+          cat > /tmp/alewo-run-test.js <<'EOF'
+          async () => {
+            const echo = await alewo.callTool("test", "echo", { message: "hello" });
+            const sum = await alewo.callTool("test", "math.add", { a: echo.echoed.length, b: 37 });
+            return sum.result;
+          }
+          EOF
+          ./target/release/alewo-hub run --config /tmp/alewo-run-test.toml /tmp/alewo-run-test.js > /tmp/alewo-run-output.json
+          python3 -c 'import json; result = json.load(open("/tmp/alewo-run-output.json")); assert result == 42, result'
+
+  deny:
+    name: Dependency policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check
+          arguments: --all-features
+
+  security:
+    name: Security audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked
+      - name: Run security audit
+        run: cargo audit --deny unsound

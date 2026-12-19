@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" role="img" aria-label="A client asks search for a tool, sends one script to execute, plugins return full data to the gateway, and only the answer reaches the client.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7d8896"/></marker></defs>
+<rect width="980" height="500" rx="12" fill="#0d1117"/>
+<rect x="24" y="72" width="170" height="312" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="109.0" y="216.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Your AI client</text>
+<text x="109.0" y="234.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">Claude Code, Codex</text>
+<text x="109.0" y="250.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">or any MCP client</text>
+<rect x="372" y="28" width="290" height="372" rx="8" fill="none" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="388" y="52" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start">Alewo-Hub</text>
+<rect x="392" y="72" width="250" height="72" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="517.0" y="96.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">search</text>
+<text x="517.0" y="114.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">finds the best tools</text>
+<text x="517.0" y="130.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">among all plugins</text>
+<rect x="392" y="208" width="250" height="72" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="517.0" y="232.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">execute</text>
+<text x="517.0" y="250.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">runs the script in a sandbox,</text>
+<text x="517.0" y="266.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">starts a plugin when needed</text>
+<rect x="392" y="312" width="250" height="72" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="517.0" y="336.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Filter and combine</text>
+<text x="517.0" y="354.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">inside the script,</text>
+<text x="517.0" y="370.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">before the model sees it</text>
+<rect x="816" y="186" width="140" height="56" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="886.0" y="219.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Browser</text>
+<rect x="816" y="258" width="140" height="56" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="886.0" y="291.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Files</text>
+<rect x="816" y="330" width="140" height="56" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="886.0" y="363.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Your plugin</text>
+<text x="886" y="170" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#9da7b3" text-anchor="middle">Plugins</text>
+<polyline points="194,94 390,94" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<circle cx="210.65" cy="80" r="8.5" fill="#7fb0ff"/>
+<text x="210.65" y="84" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0d1117" text-anchor="middle">1</text>
+<text x="288" y="84" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="middle">Describe the need</text>
+<polyline points="392,128 196,128" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<circle cx="210.65" cy="114" r="8.5" fill="#7fb0ff"/>
+<text x="210.65" y="118" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0d1117" text-anchor="middle">2</text>
+<text x="288" y="118" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="middle">Tools + arguments</text>
+<polyline points="194,244 390,244" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<circle cx="235.5" cy="230" r="8.5" fill="#7fb0ff"/>
+<text x="235.5" y="234" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0d1117" text-anchor="middle">3</text>
+<text x="288" y="234" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="middle">One script</text>
+<polyline points="642,228 814,214" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<circle cx="696.25" cy="200" r="8.5" fill="#7fb0ff"/>
+<text x="696.25" y="204" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0d1117" text-anchor="middle">4</text>
+<text x="731" y="204" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="middle">Calls</text>
+<polyline points="642,244 814,284" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="642,262 814,352" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="816,372 644,372" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<circle cx="694.05" cy="386" r="8.5" fill="#7fb0ff"/>
+<text x="694.05" y="390" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0d1117" text-anchor="middle">5</text>
+<text x="743" y="390" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="middle">Full data</text>
+<polyline points="392,348 196,348" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<circle cx="217.75" cy="334" r="8.5" fill="#7fb0ff"/>
+<text x="217.75" y="338" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0d1117" text-anchor="middle">6</text>
+<text x="288" y="338" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="middle">Only the answer</text>
+<rect x="24" y="428" width="170" height="48" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="109.0" y="457.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Remote client</text>
+<polyline points="194,452 517,452 517,402" fill="none" stroke="#7d8896" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="356" y="442" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="middle">HTTPS tunnel, sign in with your password</text>
+<text x="540" y="456" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="start">then the same six steps</text>
+</svg>

@@ -1,0 +1,112 @@
+name: Build Binaries
+
+on:
+  workflow_call:
+    inputs:
+      upload-artifacts:
+        description: "Whether to upload build artifacts"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # See ci.yml — v8 147.4+ prebuilts need macOS 12.0+ deployment target.
+  MACOSX_DEPLOYMENT_TARGET: "13.0"
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x86_64
+            os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            artifact: alewo-hub-linux-x86_64
+          - name: macos-x86_64
+            os: macos-latest
+            target: x86_64-apple-darwin
+            artifact: alewo-hub-macos-x86_64
+          - name: macos-aarch64
+            os: macos-latest
+            target: aarch64-apple-darwin
+            artifact: alewo-hub-macos-aarch64
+          - name: windows-x86_64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+            artifact: alewo-hub-windows-x86_64
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - uses: ./.github/actions/fetch-v8
+        with:
+          target: ${{ matrix.target }}
+
+      - name: Build release binaries
+        shell: bash
+        run: |
+          # Rust records source folders for its error messages. Keep the builder's own out.
+          export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${USERPROFILE:-$HOME}=/build"
+          cargo build --locked --release --target ${{ matrix.target }}
+
+      - name: Strip binaries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          strip target/${{ matrix.target }}/release/alewo-hub
+          strip target/${{ matrix.target }}/release/alewo-hub-worker
+
+      - name: Strip binaries (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          strip -x target/${{ matrix.target }}/release/alewo-hub
+          strip -x target/${{ matrix.target }}/release/alewo-hub-worker
+
+      - name: Prepare artifact (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p staging
+          cp target/${{ matrix.target }}/release/alewo-hub staging/
+          cp target/${{ matrix.target }}/release/alewo-hub-worker staging/
+          cp alewo.toml.example staging/
+
+      - name: Prepare artifact (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          mkdir staging
+          copy target\${{ matrix.target }}\release\alewo-hub.exe staging\
+          copy target\${{ matrix.target }}\release\alewo-hub-worker.exe staging\
+          copy alewo.toml.example staging\
+
+      - name: Smoke test native release binaries
+        shell: bash
+        run: |
+          HOST_TARGET=$(rustc -vV | sed -n 's/^host: //p')
+          if [ "${{ matrix.target }}" = "$HOST_TARGET" ]; then
+            python tests/release_binary_smoke.py --bin-dir staging
+          else
+            echo "Skipping native execution: target ${{ matrix.target }} differs from host $HOST_TARGET"
+          fi
+
+      - name: Upload artifact
+        if: inputs.upload-artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: staging/
+          retention-days: 7

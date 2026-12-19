@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 290" width="1030" height="290" role="img" aria-label="A new plugin is described and built, or an existing MCP server is taken as a ZIP. Both show a plan, need approval, and are then found by search.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7d8896"/></marker></defs>
+<rect width="1030" height="290" rx="12" fill="#0d1117"/>
+<rect x="24" y="32" width="188" height="72" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="118.0" y="64.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">create-mcp</text>
+<text x="118.0" y="82.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">describe what you need</text>
+<rect x="278" y="32" width="170" height="72" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="363.0" y="64.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Build and check</text>
+<text x="363.0" y="82.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">rules, speed, memory</text>
+<rect x="24" y="172" width="188" height="72" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="118.0" y="204.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Existing MCP server</text>
+<text x="118.0" y="222.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">original ZIP, unchanged</text>
+<rect x="500" y="102" width="178" height="72" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="589.0" y="126.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Show the plan</text>
+<text x="589.0" y="144.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">launch, downloads,</text>
+<text x="589.0" y="160.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">credentials, checksum</text>
+<rect x="734" y="102" width="130" height="72" rx="8" fill="#12291d" stroke="#4cc38a" stroke-width="1.5"/>
+<text x="799.0" y="143.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">You approve</text>
+<rect x="920" y="102" width="86" height="72" rx="8" fill="#12291d" stroke="#4cc38a" stroke-width="1.5"/>
+<text x="963.0" y="143.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Installed</text>
+<polyline points="212,68 276,68" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="448,68 589,68 589,100" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="520" y="58" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="middle">ZIP</text>
+<polyline points="212,208 589,208 589,176" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="400" y="198" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="middle">install</text>
+<polyline points="678,138 732,138" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="864,138 918,138" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="963,174 963,236 790,236" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="780" y="232" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="end">Search explains it to every client,</text>
+<text x="780" y="249" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="end">local or remote</text>
+<text x="24" y="272" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="start">plugin update follows the same path. The old version keeps working until the new one has started.</text>
+</svg>

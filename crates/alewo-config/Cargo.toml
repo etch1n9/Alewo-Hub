@@ -1,0 +1,28 @@
+[package]
+name = "alewo-config"
+description = "Configuration loading for Alewo-Hub Code Mode MCP Gateway"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml = "0.8"
+thiserror.workspace = true
+tracing.workspace = true
+tempfile = "3"
+
+# File watching (optional, default off)
+notify = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+
+[features]
+default = ["config-watch"]
+minimal = []
+config-watch = ["dep:notify", "dep:tokio"]
+
+[dev-dependencies]
+temp-env = "0.3"
+tokio = { workspace = true, features = ["full"] }

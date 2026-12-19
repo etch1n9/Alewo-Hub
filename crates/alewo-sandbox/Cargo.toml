@@ -1,0 +1,46 @@
+[package]
+name = "alewo-sandbox"
+description = "V8 sandbox for executing LLM-generated JavaScript via deno_core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+deno_core.workspace = true
+deno_error = "=0.7.1"
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+alewo-error.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+async-trait.workspace = true
+sha2.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+regex = "1"
+percent-encoding = "2"
+
+# Metrics (optional, default off)
+prometheus-client = { version = "0.22", optional = true }
+
+# AST validator (optional, default on)
+oxc_parser = { workspace = true, optional = true }
+oxc_ast = { workspace = true, optional = true }
+oxc_span = { workspace = true, optional = true }
+oxc_allocator = { workspace = true, optional = true }
+
+[features]
+default = ["ast-validator", "worker-pool", "metrics"]
+minimal = []
+ast-validator = ["dep:oxc_parser", "dep:oxc_ast", "dep:oxc_span", "dep:oxc_allocator"]
+worker-pool = []
+metrics = ["dep:prometheus-client"]
+
+[dev-dependencies]
+tempfile = "3"
+serial_test = "3.5"
+temp-env = "0.3"
+alewo-config.workspace = true

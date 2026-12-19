@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 448" width="1060" height="448" role="img" aria-label="A request passes the access check and opens or resumes a session. Search reads the stored catalog, execute runs a script in the sandbox and calls plugins, and large results are stored and read page by page.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7d8896"/></marker></defs>
+<rect width="1060" height="448" rx="12" fill="#0d1117"/>
+<rect x="24" y="50" width="160" height="72" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="104.0" y="82.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">MCP client</text>
+<text x="104.0" y="100.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">local or remote</text>
+<rect x="24" y="180" width="160" height="72" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="104.0" y="212.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Check access</text>
+<text x="104.0" y="230.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">token or sign-in</text>
+<rect x="24" y="310" width="160" height="72" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="104.0" y="342.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Session</text>
+<text x="104.0" y="360.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">opened or resumed</text>
+<polyline points="104,122 104,178" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="104,252 104,308" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="184,346 228,346" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="206,346 206,216 228,216" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="206,216 206,86 228,86" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="230" y="38" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#9da7b3" text-anchor="start">Find a tool</text>
+<text x="230" y="168" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#9da7b3" text-anchor="start">Run a script</text>
+<text x="230" y="298" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#9da7b3" text-anchor="start">Read a large result</text>
+<rect x="230" y="50" width="130" height="72" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="295.0" y="91.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">search</text>
+<rect x="394" y="50" width="130" height="72" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="459.0" y="82.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Catalog</text>
+<text x="459.0" y="100.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">plugins asleep</text>
+<rect x="558" y="50" width="130" height="72" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="623.0" y="82.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Best matches</text>
+<text x="623.0" y="100.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">or a full schema</text>
+<rect x="230" y="180" width="130" height="72" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="295.0" y="221.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">execute</text>
+<rect x="394" y="180" width="130" height="72" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="459.0" y="212.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Sandbox</text>
+<text x="459.0" y="230.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">runs JavaScript</text>
+<rect x="558" y="180" width="130" height="72" rx="8" fill="#12291d" stroke="#4cc38a" stroke-width="1.5"/>
+<text x="623.0" y="212.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Plugin</text>
+<text x="623.0" y="230.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">started or reused</text>
+<rect x="722" y="180" width="130" height="72" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="787.0" y="212.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Result</text>
+<text x="787.0" y="230.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">or a clear error</text>
+<rect x="230" y="310" width="130" height="72" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="295.0" y="342.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">search</text>
+<text x="295.0" y="360.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">with @result</text>
+<rect x="394" y="310" width="130" height="72" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="459.0" y="342.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Result store</text>
+<text x="459.0" y="360.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">kept for a while</text>
+<rect x="558" y="310" width="130" height="72" rx="8" fill="#161b22" stroke="#3d4652" stroke-width="1.5"/>
+<text x="623.0" y="342.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Next page</text>
+<text x="623.0" y="360.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">nothing is cut off</text>
+<polyline points="360,86 392,86" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="524,86 556,86" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="360,216 392,216" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="524,216 556,216" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="688,216 720,216" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="360,346 392,346" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="524,346 556,346" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="688,86 898,86" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="852,216 898,216" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="688,346 898,346" fill="none" stroke="#7d8896" stroke-width="1.8" marker-end="url(#a)"/>
+<polyline points="787,252 787,281 459,281 459,308" fill="none" stroke="#7d8896" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="690" y="274" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e6edf3" text-anchor="middle">Too large for one answer</text>
+<rect x="900" y="50" width="136" height="332" rx="8" fill="#12291d" stroke="#4cc38a" stroke-width="1.5"/>
+<text x="968.0" y="212.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Answer</text>
+<text x="968.0" y="230.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">back to the client</text>
+<text x="24" y="424" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="start">A local plugin starts on its first call, is reused by later calls, and stops after one hour without use.</text>
+</svg>

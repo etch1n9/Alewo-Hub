@@ -1,0 +1,19 @@
+[package]
+name = "alewo-test-server"
+description = "Mock MCP server for Alewo integration tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "alewo-test-server"
+path = "src/main.rs"
+
+[dependencies]
+rmcp.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars = "1.0"

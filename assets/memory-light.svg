@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" role="img" aria-label="The gateway uses 41 MiB of memory with 4,500 tools and 68 MiB with 9,000. A plugin process exists only from its first call until an hour without use.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b8794"/></marker></defs>
+<rect width="980" height="400" rx="12" fill="#ffffff"/>
+<text x="32" y="44" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2933" text-anchor="start">Memory of the gateway</text>
+<text x="32" y="65" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">After start, with every tool searchable. At most 103 MiB under sustained load with 4,500 tools.</text>
+<path d="M150 82V158" stroke="#cbd2d9" stroke-width="1"/>
+<text x="136" y="104" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1f2933" text-anchor="end">4,500 tools</text>
+<path d="M150 88h242.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-242.0z" fill="#257de0"/>
+<text x="406" y="104" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="start">41 MiB</text>
+<text x="136" y="144" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1f2933" text-anchor="end">9,000 tools</text>
+<path d="M150 128h404.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-404.0z" fill="#257de0"/>
+<text x="568" y="144" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="start">68 MiB</text>
+<text x="32" y="218" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2933" text-anchor="start">Memory of a plugin</text>
+<text x="32" y="239" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">Search works from a stored catalog, so an unused plugin does not run at all</text>
+<rect x="32" y="268" width="196" height="72" rx="8" fill="#e3f6ec" stroke="#2f9e63" stroke-width="1.5"/>
+<text x="130.0" y="300.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#1f2933" text-anchor="middle">Asleep</text>
+<text x="130.0" y="318.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="middle">no process, 0 MiB</text>
+<rect x="392" y="268" width="196" height="72" rx="8" fill="#e6f0ff" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="490.0" y="300.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#1f2933" text-anchor="middle">Running</text>
+<text x="490.0" y="318.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="middle">shared by all clients</text>
+<rect x="752" y="268" width="196" height="72" rx="8" fill="#e3f6ec" stroke="#2f9e63" stroke-width="1.5"/>
+<text x="850.0" y="300.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#1f2933" text-anchor="middle">Asleep again</text>
+<text x="850.0" y="318.5" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="middle">memory returned</text>
+<polyline points="228,304 390,304" fill="none" stroke="#7b8794" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="309" y="294" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="middle">First call</text>
+<polyline points="588,304 750,304" fill="none" stroke="#7b8794" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="669" y="294" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="middle">1 hour unused</text>
+<polyline points="850,340 850,374 490,374 490,342" fill="none" stroke="#7b8794" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="670" y="368" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="middle">Next call</text>
+</svg>

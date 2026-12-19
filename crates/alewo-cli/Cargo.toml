@@ -1,0 +1,52 @@
+[package]
+name = "alewo-hub"
+description = "Alewo-Hub Code Mode MCP Gateway - CLI entry point"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = true
+keywords = ["mcp", "mcp-gateway", "gateway", "ai", "code-mode"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "alewo-hub"
+path = "src/main.rs"
+
+[dependencies]
+alewo-server.workspace = true
+alewo-manifest.workspace = true
+alewo-sandbox.workspace = true
+alewo-client.workspace = true
+alewo-config.workspace = true
+alewo-error.workspace = true
+rmcp = { workspace = true, features = ["transport-streamable-http-server"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "form", "query", "json"] }
+tokio-util = "0.7"
+subtle = "2"
+base64 = "0.22"
+getrandom = "0.4"
+scrypt = "0.11"
+sha2 = "0.10"
+url = "2"
+tempfile = "3"
+tower-http = { version = "0.6", features = ["limit"] }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+async-trait.workspace = true
+strsim.workspace = true
+
+[features]
+default = ["worker-pool", "metrics", "config-watch"]
+worker-pool = ["alewo-sandbox/worker-pool"]
+metrics = ["alewo-sandbox/metrics"]
+config-watch = ["alewo-config/config-watch"]
+
+[dev-dependencies]
+alewo-error.workspace = true
+serde_json.workspace = true

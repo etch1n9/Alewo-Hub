@@ -1,0 +1,94 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/alewo-cli",
+    "crates/alewo-sandbox",
+    "crates/alewo-sandbox-worker",
+    "crates/alewo-manifest",
+    "crates/alewo-server",
+    "crates/alewo-client",
+    "crates/alewo-config",
+    "crates/alewo-error",
+    "crates/alewo-audit",
+    "crates/alewo-test-server",
+]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2021"
+license = "FSL-1.1-ALv2"
+rust-version = "1.93.0"
+
+[workspace.lints.clippy]
+# Production code should avoid panicking APIs — use proper error handling.
+# These are warnings (not deny) so test code is unaffected by CI -D warnings
+# when using #[cfg_attr(test, allow(...))] or per-module allows.
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace.dependencies]
+# Core runtime
+deno_core = "0.412"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["raw_value"] }
+
+# CLI
+clap = { version = "4", features = ["derive", "env"] }
+
+# Error handling
+anyhow = "1.0.103"
+thiserror = "2"
+
+# Async
+async-trait = "0.1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# MCP protocol
+rmcp = { version = "1.8", features = ["server", "macros", "transport-io"] }
+schemars = "1.0"
+
+# AST validation (oxc)
+oxc_parser = "0.130"
+oxc_ast = "0.130"
+oxc_span = "0.130"
+oxc_allocator = "0.130"
+
+# Fuzzy matching
+strsim = "0.11"
+
+# Regex
+regex = "1"
+
+# Lock-free data structures
+arc-swap = "1"
+
+# File watching
+notify = "8"
+
+# Security / audit
+sha2 = "0.11"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Internal crates
+alewo-sandbox = { path = "crates/alewo-sandbox", version = "1.1.0" }
+alewo-manifest = { path = "crates/alewo-manifest", version = "1.1.0" }
+alewo-server = { path = "crates/alewo-server", version = "1.1.0" }
+alewo-client = { path = "crates/alewo-client", version = "1.1.0" }
+alewo-config = { path = "crates/alewo-config", version = "1.1.0" }
+alewo-error = { path = "crates/alewo-error", version = "1.1.0" }
+alewo-audit = { path = "crates/alewo-audit", version = "1.1.0" }
+
+[patch.crates-io]
+rmcp = { path = "vendor/rmcp" }

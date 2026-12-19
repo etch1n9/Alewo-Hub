@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 392" width="980" height="392" role="img" aria-label="Six advantages: one address, two tools, everyday wording, private data stays in the sandbox, safe online access, and existing MCP servers as plugins.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7d8896"/></marker></defs>
+<rect width="980" height="392" rx="12" fill="#0d1117"/>
+<text x="32" y="44" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#e6edf3" text-anchor="start">What you gain</text>
+<rect x="32" y="66" width="292" height="88" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="178.0" y="98.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">One address</text>
+<text x="178.0" y="116.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">Connect every client once.</text>
+<text x="178.0" y="132.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">New plugins appear by themselves.</text>
+<rect x="344" y="66" width="292" height="88" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="490.0" y="98.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Everyday search</text>
+<text x="490.0" y="116.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">Understands English and Indonesian,</text>
+<text x="490.0" y="132.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">and shows how to call the result.</text>
+<rect x="656" y="66" width="292" height="88" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="802.0" y="98.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Fewer round trips</text>
+<text x="802.0" y="116.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">One script runs many steps.</text>
+<text x="802.0" y="132.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">Only the answer comes back.</text>
+<rect x="32" y="170" width="292" height="88" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="178.0" y="202.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Sandboxed scripts</text>
+<text x="178.0" y="220.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">No files and no network.</text>
+<text x="178.0" y="236.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">Only approved plugins.</text>
+<rect x="344" y="170" width="292" height="88" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="490.0" y="202.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Online when you want</text>
+<text x="490.0" y="220.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">HTTPS with your own password.</text>
+<text x="490.0" y="236.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">Close it at any time.</text>
+<rect x="656" y="170" width="292" height="88" rx="8" fill="#12233f" stroke="#5b97f5" stroke-width="1.5"/>
+<text x="802.0" y="202.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e6edf3" text-anchor="middle">Existing MCP servers</text>
+<text x="802.0" y="220.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">Installed unchanged from a ZIP,</text>
+<text x="802.0" y="236.0" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">or built from a description.</text>
+<text x="139" y="318" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="middle">0.3 ms</text>
+<text x="139" y="340" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">exact tool lookup</text>
+<text x="373" y="318" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="middle">11 ms</text>
+<text x="373" y="340" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">search in 4,500 tools</text>
+<text x="607" y="318" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="middle">18 ms</text>
+<text x="607" y="340" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">call through the sandbox</text>
+<text x="841" y="318" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="middle">900</text>
+<text x="841" y="340" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">automated tests passed</text>
+<text x="490" y="374" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#9da7b3" text-anchor="middle">Median times on a 4-core desktop in normal use. The gateway adds these to the time of the plugin itself.</text>
+</svg>

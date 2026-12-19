@@ -1,0 +1,26 @@
+{
+  "version": "1.1.0",
+  "description": "Code Mode MCP Gateway — collapses N servers x M tools into 2 tools",
+  "homepage": "https://github.com/@RELEASE_REPOSITORY@",
+  "license": "FSL-1.1-ALv2",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/@RELEASE_REPOSITORY@/releases/download/v1.1.0/alewo-hub-v1.1.0-windows-x86_64.zip",
+      "hash": "@SHA256_windows-x86_64@"
+    }
+  },
+  "bin": [
+    "alewo-hub.exe",
+    "alewo-hub-worker.exe"
+  ],
+  "checkver": {
+    "github": "https://github.com/@RELEASE_REPOSITORY@"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/@RELEASE_REPOSITORY@/releases/download/v$version/alewo-hub-v$version-windows-x86_64.zip"
+      }
+    }
+  }
+}

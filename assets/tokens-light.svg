@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" role="img" aria-label="With 4,500 tools the model reads 807 tokens through Alewo-Hub instead of 2,007,019. A task on a page with 300 products costs 1,012 tokens instead of 8,361.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b8794"/></marker></defs>
+<rect width="980" height="430" rx="12" fill="#ffffff"/>
+<text x="32" y="44" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2933" text-anchor="start">Before the first question, with 4,500 tools installed</text>
+<text x="32" y="65" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">Tokens the model has to read to know its tools</text>
+<path d="M300 82V158" stroke="#cbd2d9" stroke-width="1"/>
+<text x="286" y="104" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1f2933" text-anchor="end">Every tool loaded directly</text>
+<path d="M300 88h536.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-536.0z" fill="#c2c2c2"/>
+<text x="850" y="104" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="start">2,007,019</text>
+<text x="286" y="144" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1f2933" text-anchor="end">Alewo-Hub</text>
+<path d="M300 128h1.5a1.5 1.5 0 0 1 1.5 1.5v19.0a1.5 1.5 0 0 1 -1.5 1.5h-1.5z" fill="#257de0"/>
+<text x="313" y="144" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="start">807</text>
+<text x="390" y="144" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">the same 807 with 9,000 tools</text>
+<text x="32" y="218" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#1f2933" text-anchor="start">One complete task, with a 38-tool browser plugin</text>
+<text x="32" y="239" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">Tokens for tool definitions and the task: find the five cheapest products in stock among 300</text>
+<path d="M300 256V372" stroke="#cbd2d9" stroke-width="1"/>
+<text x="286" y="278" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1f2933" text-anchor="end">Plugin directly, reads the page</text>
+<path d="M300 262h536.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-536.0z" fill="#c2c2c2"/>
+<text x="850.0" y="278" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="start">8,361</text>
+<text x="286" y="318" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1f2933" text-anchor="end">Plugin directly, with a script</text>
+<path d="M300 302h195.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-195.8z" fill="#c2c2c2"/>
+<text x="509.82777179763184" y="318" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="start">3,094</text>
+<text x="286" y="358" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1f2933" text-anchor="end">Alewo-Hub</text>
+<path d="M300 342h61.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-61.4z" fill="#257de0"/>
+<text x="375.36060279870827" y="358" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1f2933" text-anchor="start">1,012</text>
+<text x="32" y="406" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">Counted with the o200k_base tokenizer. All three ways gave the same correct answer.</text>
+</svg>

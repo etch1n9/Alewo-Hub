@@ -1,0 +1,13 @@
+[package]
+name = "alewo-manifest"
+description = "Hierarchical capability manifest for Code Mode tool discovery"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+# Argument order is part of what search returns.
+serde_json = { workspace = true, features = ["preserve_order"] }
+arc-swap.workspace = true

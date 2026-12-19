@@ -1,0 +1,9 @@
+Alewo-Hub
+Modified by Alewo, 2026.
+
+Alewo-Hub is a modified version of software that is Copyright 2026 Laurence
+Morgan and licensed under the Functional Source License, Version 1.1, ALv2
+Future License. The license applies to this version as well. See LICENSE.
+
+The MCP SDK in vendor/rmcp is licensed separately. See vendor/rmcp/LICENSE and
+vendor/rmcp/PATCHES.md.

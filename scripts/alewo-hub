@@ -1,0 +1,588 @@
+#!/usr/bin/env python3
+"""Interactive Alewo-Hub setup and operator commands."""
+import argparse
+import fcntl
+import json
+import os
+import secrets
+import signal
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+from alewo_hub_dns import PublicConnection
+from alewo_hub_install import DEFAULT_CONFIG
+from alewo_hub_package import MAX_ARCHIVE, install, purge_unregistered, require, write_private
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PORT = 7777
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def state(path):
+    return json.loads((path / "settings.json").read_text())
+
+
+def choose_gateway(value):
+    if value:
+        binary = Path(value).expanduser().resolve()
+    else:
+        binary = next((p for p in (ROOT/"alewo-hub", ROOT/"target/release/alewo-hub",
+                                   ROOT/"target/debug/alewo-hub")
+                       if p.is_file()), None)
+        if binary is None and shutil.which("alewo-hub"):
+            binary = Path(shutil.which("alewo-hub")).resolve()
+    require(binary is not None and os.access(binary, os.X_OK)
+            and os.access(binary.with_name("alewo-hub-worker"), os.X_OK),
+            "build alewo-hub and alewo-hub-worker or pass --binary")
+    return binary
+
+
+def endpoint(config):
+    return f"http://127.0.0.1:{config['port']}/mcp"
+
+
+def request(http, url, token, payload, headers=None):
+    data = json.dumps({"jsonrpc": "2.0", **payload}).encode()
+    return http.open(urllib.request.Request(
+        url, data=data,
+        headers={"Authorization": "Bearer " + token, "Content-Type": "application/json",
+                 "Accept": "application/json, text/event-stream", **(headers or {})},
+    ), timeout=2)
+
+
+def rpc(reply, identifier):
+    if reply.headers.get_content_type() == "application/json":
+        value = json.load(reply)
+        require(value.get("id") == identifier, "Unexpected MCP response ID")
+        return value["result"]
+    require(reply.headers.get_content_type() == "text/event-stream", "Unexpected MCP content type")
+    for line in reply:
+        if line.startswith(b"data:") and line[5:].strip():
+            value = json.loads(line[5:])
+            if value.get("id") == identifier:
+                return value["result"]
+    raise ValueError("MCP response stream closed early")
+
+
+class PublicProxyHTTPS(urllib.request.HTTPSHandler):
+    def do_open(self, http_class, req, **http_conn_args):
+        return super().do_open(PublicConnection, req, **http_conn_args)
+
+    def https_open(self, request):
+        # A rejected CONNECT means the HTTP request has not reached the gateway.
+        # Retry only this transport failure, including for OAuth and MCP POSTs.
+        for delay in (0.1, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2):
+            try:
+                return super().https_open(request)
+            except urllib.error.URLError as error:
+                if not str(error.reason).startswith((
+                    "Tunnel connection failed: 502 ",
+                    "Tunnel connection failed: 503 ",
+                    "Tunnel connection failed: 504 ",
+                )):
+                    raise
+            time.sleep(delay)
+        return super().https_open(request)
+
+
+def probe(home, config, url=None, *, public=False):
+    url = url or endpoint(config)
+    session = None
+    http = urllib.request.build_opener(
+        NoRedirect(), PublicProxyHTTPS() if public else urllib.request.ProxyHandler({}))
+    try:
+        token = (home / "client.token").read_text().strip()
+        if public:
+            try:
+                http.open(urllib.request.Request(url, method="GET"), timeout=3).close()
+                return False
+            except urllib.error.HTTPError as error:
+                with error:
+                    issuer = url.removesuffix("/mcp")
+                    discovery = issuer + "/.well-known/oauth-protected-resource/mcp"
+                    challenge = error.headers.get("WWW-Authenticate", "")
+                    if error.code != 401 or f'resource_metadata="{discovery}"' not in challenge:
+                        return False
+            with http.open(discovery, timeout=3) as reply:
+                metadata = json.load(reply)
+            if metadata.get("resource") != url or metadata.get("authorization_servers") != [issuer]:
+                return False
+            with http.open(issuer + "/.well-known/oauth-authorization-server", timeout=3) as reply:
+                metadata = json.load(reply)
+            if (metadata.get("issuer") != issuer or
+                    metadata.get("code_challenge_methods_supported") != ["S256"] or
+                    any(metadata.get(key) != issuer + path for key, path in (
+                        ("authorization_endpoint", "/authorize"),
+                        ("registration_endpoint", "/register"),
+                        ("token_endpoint", "/token"),
+                    ))):
+                return False
+            loopback = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+            probe_url = endpoint(config).removesuffix("/mcp") + "/_alewo/online-probe"
+            with loopback.open(urllib.request.Request(probe_url, method="POST", headers={
+                "Authorization": "Bearer " + token,
+            }), timeout=2) as reply:
+                token = json.load(reply)["access_token"]
+        with request(http, url, token, {
+            "id": 1, "method": "initialize",
+            "params": {"protocolVersion": "2025-11-25", "capabilities": {},
+                       "clientInfo": {"name": "alewo-hub-installer", "version": "1"}},
+        }) as reply:
+            session = reply.headers.get("Mcp-Session-Id")
+            initialized = rpc(reply, 1)
+        require(session and initialized["serverInfo"]["name"] == "alewo-hub",
+                "Unexpected MCP server")
+        if public:
+            headers = {"Mcp-Session-Id": session, "MCP-Protocol-Version": initialized["protocolVersion"]}
+            with request(http, url, token, {"method": "notifications/initialized"}, headers) as reply:
+                require(reply.status == 202, "MCP notification was rejected")
+            with request(http, url, token, {"id": 2, "method": "tools/list"}, headers) as reply:
+                require(reply.headers.get_content_type() == "application/json", "Tunnel must use JSON")
+                return {tool["name"] for tool in rpc(reply, 2)["tools"]} == {"search", "execute"}
+        return True
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
+    finally:
+        if session:
+            try:
+                http.open(urllib.request.Request(
+                    url, method="DELETE",
+                    headers={"Authorization": "Bearer " + token, "Mcp-Session-Id": session,
+                             "MCP-Protocol-Version": "2025-11-25"}), timeout=2).close()
+            except OSError:
+                pass
+
+
+def ready(home, config):
+    return probe(home, config)
+
+
+def start(home, config):
+    pid_file = home/"gateway.pid"
+    alive = gateway_pid(home, config)
+    if ready(home, config):
+        require(alive, "MCP merespons tetapi proses gateway ini tidak ditemukan.")
+        replace_private(pid_file, f"{alive}\n")
+        return
+    require(not alive,
+            f"Gateway berjalan namun belum merespons; lihat {home / 'gateway.log'}.")
+    command = [config["binary"], "--config", str(home/"alewo.toml"), "http",
+               "--listen", f"127.0.0.1:{config['port']}",
+               "--auth-token-file", str(home/"client.token")]
+    if config.get("managed"):
+        command.append("--tunnel-json")
+    if config.get("online_oauth"):
+        command.extend(("--oauth-home", str(home)))
+    from alewo_hub_control import service_environment
+
+    with os.fdopen(os.open(home/"gateway.log", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "wb") as log:
+        os.fchmod(log.fileno(), 0o600)
+        proc = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+                                start_new_session=True,
+                                env={"RUST_LOG": "warn", **service_environment(home)})
+    for _ in range(50):
+        require(proc.poll() is None, f"gateway exited; inspect {home/'gateway.log'}")
+        if ready(home, config):
+            replace_private(pid_file, f"{proc.pid}\n")
+            return
+        time.sleep(.2)
+    proc.terminate()
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait()
+    raise ValueError(f"gateway did not become ready; inspect {home/'gateway.log'}")
+
+
+def process_matches(pid, binary, required_args):
+    if pid <= 1:
+        return False
+    try:
+        argv = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+        command = Path(os.fsdecode(argv[0])).resolve() if argv[0] else None
+    except (OSError, ValueError):
+        return False
+    return command == Path(binary).resolve() and all(os.fsencode(arg) in argv for arg in required_args)
+
+
+def managed_pid(pid_file, binary, required_args):
+    try:
+        pid = int(pid_file.read_text())
+    except (OSError, ValueError):
+        return None
+    return pid if process_matches(pid, binary, required_args) else None
+
+
+def gateway_pid(home, config):
+    binary = config["binary"]
+    args = (home / "alewo.toml", "http", f"127.0.0.1:{config['port']}")
+    pid = managed_pid(home / "gateway.pid", binary, args)
+    if pid is None:
+        matches = [int(proc.name) for proc in Path("/proc").iterdir()
+                   if proc.name.isdecimal() and process_matches(int(proc.name), binary, args)]
+        require(len(matches) <= 1, "Ditemukan lebih dari satu proses gateway untuk instalasi ini.")
+        pid = matches[0] if matches else None
+    return pid
+
+
+def terminate_pid(pid_file, binary, required_args):
+    pid = managed_pid(pid_file, binary, required_args)
+    if pid:
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except ProcessLookupError:
+            return
+        deadline = time.monotonic() + 12
+        while managed_pid(pid_file, binary, required_args) == pid:
+            require(time.monotonic() < deadline, f"Proses {pid} belum berhenti.")
+            time.sleep(.1)
+
+
+def stop_gateway(home, config):
+    pid_file = home / "gateway.pid"
+    args = (home / "alewo.toml", "http")
+    pid = gateway_pid(home, config)
+    if pid:
+        replace_private(pid_file, f"{pid}\n")
+        terminate_pid(pid_file, config["binary"], args)
+    else:
+        require(not ready(home, config), "cannot verify PID of the responding gateway")
+    pid_file.unlink(missing_ok=True)
+    print("stopped")
+
+
+def replace_private(path, contents):
+    with tempfile.NamedTemporaryFile("wb", dir=path.parent, delete=False) as staged:
+        temporary = Path(staged.name)
+        try:
+            staged.write(contents if isinstance(contents, bytes) else contents.encode())
+            staged.close()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def vscode_mcp(url):
+    return {"servers": {"alewo-hub": {
+        "type": "http", "url": url, "headers": {"Authorization": "Bearer <token>"},
+    }}}
+
+
+def localize_config(home, config, *, restart=False):
+    """Retire an older installer-managed public listener without touching user files."""
+    if "public_url" not in config and "caddy" not in config:
+        return
+    public = config.pop("public_url", None)
+    caddy = config.pop("caddy", None)
+    if public or caddy:
+        proxy_pid = home/"proxy.pid"
+        proxy = managed_pid(proxy_pid, caddy, (home/"Caddyfile", "run")) if caddy else None
+        if proxy:
+            try:
+                os.kill(proxy, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            deadline = time.monotonic() + 10
+            while managed_pid(proxy_pid, caddy, (home/"Caddyfile", "run")):
+                require(time.monotonic() < deadline, "legacy proxy did not stop")
+                time.sleep(.1)
+        if caddy:
+            proxy_pid.unlink(missing_ok=True)
+        pid = managed_pid(home/"gateway.pid", config["binary"], (home/"alewo.toml", "http"))
+        if pid:
+            stop_gateway(home, config)
+        template = home/"vscode-mcp.json"
+        if public and template.is_file():
+            try:
+                existing = json.loads(template.read_text())
+                old_name = "univer" + "sal"
+                entries = vscode_mcp(public)["servers"]
+                generated = existing in (
+                    vscode_mcp(public), {"mcpServers": entries},
+                    {"mcpServers": {old_name: entries["alewo-hub"]}},
+                )
+            except (OSError, ValueError):
+                generated = False
+            if generated:
+                replace_private(template, json.dumps(vscode_mcp(endpoint(config)), indent=2)+"\n")
+    else:
+        pid = None
+    replace_private(home/"settings.json", json.dumps(config, indent=2)+"\n")
+    if restart and pid:
+        start(home, config)
+
+
+def print_config(home, config, *, show_commands=True):
+    url = endpoint(config)
+    print(f"Local MCP      {url}")
+    print(f"Client token   {home/'client.token'}")
+    if show_commands:
+        print(f"Claude Code    claude mcp add --transport http alewo-hub {shlex.quote(url)} --header 'Authorization: Bearer <token>'")
+        print(f"Codex          codex mcp add alewo-hub --url {shlex.quote(url)} --bearer-token-env-var ALEWO_HUB_TOKEN")
+        print(f"VS Code        {home/'vscode-mcp.json'}")
+
+
+def install_skills(home, clients):
+    from alewo_hub_skill import GUIDE, content, is_managed
+
+    launcher = shlex.join([str(Path(__file__).resolve()), "--home", str(home)])
+    for client in clients:
+        base = Path.home()/(".claude/skills" if client == "claude" else ".agents/skills")
+        skill = base/"alewo-hub"/"SKILL.md"
+        skill.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if skill.exists():
+            require(is_managed(skill.read_text()), f"skill already exists: {skill}")
+        replace_private(skill, content(client, launcher))
+        replace_private(skill.parent/"native-plugin.md", GUIDE)
+        if client == "codex":
+            agents = skill.parent/"agents"
+            agents.mkdir(exist_ok=True)
+            policy = agents/"openai.yaml"
+            if not policy.exists():
+                write_private(policy, "policy:\n  allow_implicit_invocation: false\n")
+        print(f"{client} command installed at {skill}")
+
+
+def setup(home, args, *, show_commands=True):
+    settings = home/"settings.json"
+    if settings.exists():
+        require(args.mode is None and args.port is None and args.binary is None,
+                "setup already exists; use start or select a separate --home")
+        config = state(home)
+        localize_config(home, config)
+        start(home, config)
+    else:
+        port = DEFAULT_PORT if args.port is None else args.port
+        require(1 <= port <= 65535, "port must be 1–65535")
+        config = {"port":port,"binary":str(choose_gateway(args.binary))}
+        for name, contents in (("client.token", secrets.token_urlsafe(32)+"\n"),
+                               ("alewo.toml", DEFAULT_CONFIG)):
+            if not (home/name).exists():
+                write_private(home/name, contents)
+        start(home, config)
+        write_private(settings, json.dumps(config, indent=2)+"\n")
+    template = home/"vscode-mcp.json"
+    if not template.exists():
+        write_private(template, json.dumps(vscode_mcp(endpoint(config)), indent=2)+"\n")
+    if args.skills:
+        install_skills(home, args.skills)
+    print_config(home, config, show_commands=show_commands)
+
+
+def archive_input(args, home, gateway):
+    if args.archive_stdin:
+        require(args.archive is None and (args.inspect or (args.yes and args.expect_sha256)),
+                "streamed ZIP needs --inspect or --yes with a reviewed checksum")
+        with tempfile.TemporaryDirectory(prefix="alewo-hub-upload-", dir=home) as temporary:
+            archive = Path(temporary)/"upload.zip"
+            count = 0
+            with archive.open("xb") as stream:
+                while chunk := sys.stdin.buffer.read(65536):
+                    count += len(chunk)
+                    require(count <= MAX_ARCHIVE, "ZIP exceeds upload limit")
+                    stream.write(chunk)
+            install(archive, args, home, gateway)
+    else:
+        require(args.archive is not None, "specify a plugin ZIP")
+        install(args.archive, args, home, gateway)
+
+
+def wait_for_lock(lock, seconds=10):
+    """Installing a plugin can take long, so never wait for it silently."""
+    deadline = time.monotonic() + seconds
+    while True:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return True
+        except BlockingIOError:
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(.1)
+
+
+def show_status(home):
+    config = state(home)
+    if ready(home, config):
+        print("running")
+        from alewo_hub_tunnel import details
+        online = details(home)
+        if online and probe(home, config, online["url"], public=True):
+            print(f"Online MCP     {online['url']}")
+        return 0
+    if managed_pid(home/"gateway.pid", config["binary"], (home/"alewo.toml", "http")):
+        print("running; MCP readiness check failed")
+    else:
+        print("unreachable")
+    return 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    base = Path.home() / ".local/share"
+    default_home = base / "alewo-hub"
+    previous_home = base / ("universal" + "-mcp")
+    if not default_home.exists() and (previous_home / "settings.json").is_file():
+        default_home = previous_home
+    parser.add_argument("--home", type=Path, default=Path(os.environ.get("ALEWO_HUB_HOME", default_home)))
+    actions = parser.add_subparsers(dest="action")
+    actions.add_parser("wizard", help="buka installer interaktif")
+    actions.add_parser("manage", help="kelola plugin dan koneksi klien")
+    configure = actions.add_parser("setup")
+    configure.add_argument("--mode", choices=("local",), help=argparse.SUPPRESS)
+    configure.add_argument("--port", type=int)
+    configure.add_argument("--binary")
+    configure.add_argument("--skills", nargs="+", choices=("claude", "codex"))
+    actions.add_parser("start")
+    actions.add_parser("status")
+    actions.add_parser("stop")
+    actions.add_parser("doctor", help="check the gateway, plugins and public access")
+    actions.add_parser("online", help="open password-protected public access")
+    actions.add_parser("offline", help="close public access")
+    actions.add_parser("password", help="change the online password and sign out remote clients")
+    actions.add_parser("revoke", help="sign out every remote client")
+    actions.add_parser("tools", help="search the installed tools").add_argument("query", nargs="?", default="")
+    actions.add_parser("run", help="run a script that calls the installed tools").add_argument("code")
+    actions.add_parser("logs", help="show the gateway log").add_argument("--lines", type=int, default=60)
+    skill = actions.add_parser("client-skill")
+    skill.add_argument("clients", nargs="+", choices=("claude", "codex"))
+    plugins = actions.add_parser("plugin").add_subparsers(dest="plugin_action", required=True)
+    creator = plugins.add_parser("new", help="create an Alewo Native plugin")
+    creator.add_argument("directory", type=Path)
+    creator.add_argument("--id", required=True)
+    creator.add_argument("--description", required=True)
+    plugins.add_parser("check", help="run the checks for an Alewo Native plugin").add_argument("path", type=Path)
+    packer = plugins.add_parser("pack", help="check a plugin folder and write its ZIP")
+    packer.add_argument("directory", type=Path)
+    packer.add_argument("-o", "--output", type=Path)
+    updater = plugins.add_parser("update", help="replace an installed plugin")
+    updater.add_argument("archive", type=Path)
+    importer = plugins.add_parser("install")
+    importer.add_argument("archive", nargs="?", type=Path)
+    importer.add_argument("--archive-stdin", action="store_true")
+    for command in (importer, updater):
+        command.add_argument("--inspect", action="store_true")
+        command.add_argument("--yes", action="store_true")
+        command.add_argument("--expect-sha256")
+        command.add_argument("--id")
+        command.add_argument("--go-entry")
+        source = command.add_mutually_exclusive_group()
+        source.add_argument("--server", help="select a server from the ZIP's MCP configuration")
+        source.add_argument("--launch",
+                            help="publisher's stdio command and arguments when the ZIP has no entry point")
+        command.add_argument("--idle-secs", type=int, help="stop the plugin after this idle time (default 3600)")
+    updater.set_defaults(archive_stdin=False)
+    noter = plugins.add_parser("note", help="add a remark that search shows with a tool")
+    noter.add_argument("id")
+    noter.add_argument("tool", help="tool name, or about for the plugin itself")
+    noter.add_argument("text", help="up to 240 characters; empty removes the remark")
+    plugins.add_parser("notes", help="show remarks and what is still unclear").add_argument("id")
+    plugins.add_parser("list")
+    for action in ("enable","disable","uninstall","info"):
+        plugins.add_parser(action).add_argument("id")
+    args = parser.parse_args()
+    home = args.home.expanduser().resolve()
+    try:
+        if args.action in (None, "wizard") or (args.action == "setup" and sys.stdin.isatty() and
+                all(value is None for value in (args.mode, args.port, args.binary, args.skills))):
+            import alewo_hub_wizard
+            return alewo_hub_wizard.run(sys.modules[__name__], home)
+        if args.action == "manage":
+            import alewo_hub_wizard
+            return alewo_hub_wizard.manage(sys.modules[__name__], home)
+        if args.action == "client-skill":
+            install_skills(home, args.clients)
+            return 0
+        import alewo_hub_control as control
+
+        # These commands do not change the installation, so they need no lock.
+        if args.action == "status":
+            return show_status(home)
+        if args.action in ("doctor", "tools", "run", "logs"):
+            if args.action == "doctor":
+                return 0 if control.doctor(sys.modules[__name__], home) else 1
+            if args.action == "logs":
+                control.logs(home, max(1, args.lines))
+            elif args.action == "tools":
+                control.tools(sys.modules[__name__], home, args.query)
+            else:
+                control.run(sys.modules[__name__], home, args.code)
+            return 0
+        if args.action == "plugin" and args.plugin_action in ("new", "check", "pack"):
+            import alewo_hub_native as native
+
+            if args.plugin_action == "new":
+                print(f"Created {native.create(args.directory, args.id, args.description)}")
+            elif args.plugin_action == "pack":
+                print(f"Packed {native.pack(args.directory, args.output)}")
+            elif not native.check(args.path)["passed"]:
+                return 1
+            return 0
+        home.mkdir(parents=True, mode=0o700, exist_ok=True)
+        with (home/"operator.lock").open("a") as lock:
+            # Closing access and reading the plugin list must work while a plugin is being built.
+            essential = args.action in ("stop", "offline")
+            listing = args.action == "plugin" and args.plugin_action in ("list", "info", "notes")
+            locked = wait_for_lock(lock, 1 if essential or listing else 10)
+            require(locked or essential or listing,
+                    "operasi lain masih berjalan, misalnya pemasangan plugin; coba lagi setelah selesai")
+            if args.action == "setup":
+                setup(home, args)
+            elif args.action == "start":
+                config = state(home)
+                localize_config(home, config)
+                start(home, config)
+                print_config(home, config)
+            elif args.action == "stop":
+                config = state(home)
+                localize_config(home, config)
+                from alewo_hub_tunnel import stop
+                stop(sys.modules[__name__], home)
+                stop_gateway(home, config)
+            elif args.action in ("online", "offline", "password", "revoke"):
+                getattr(control, args.action)(sys.modules[__name__], home)
+            else:
+                gateway = Path(state(home)["binary"])
+                if locked:
+                    purge_unregistered(home)
+                if args.plugin_action in ("install", "update"):
+                    require(args.idle_secs is None or 1 <= args.idle_secs <= 86400,
+                            "idle timeout must be 1–86400 seconds")
+                    if args.plugin_action == "install":
+                        archive_input(args, home, gateway)
+                    else:
+                        control.update(sys.modules[__name__], home, gateway, args)
+                elif args.plugin_action in ("note", "notes"):
+                    import alewo_hub_notes as notes
+
+                    if args.plugin_action == "note":
+                        notes.change(sys.modules[__name__], home, args.id, args.tool, args.text)
+                    print(json.dumps(notes.review(home, args.id), indent=2, ensure_ascii=False))
+                else:
+                    command = [str(gateway), "--config", str(home/"alewo.toml"), "plugin", args.plugin_action]
+                    if hasattr(args, "id"):
+                        command.append(args.id)
+                    subprocess.run(command, check=True, timeout=10)
+                    if args.plugin_action == "uninstall":
+                        purge_unregistered(home)
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        if isinstance(error, subprocess.CalledProcessError) and error.stderr:
+            print(error.stderr.decode(errors="replace")[-2500:] if isinstance(error.stderr, bytes)
+                  else error.stderr[-2500:], file=sys.stderr)
+        print(f"Alewo-Hub: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

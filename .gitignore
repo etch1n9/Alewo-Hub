@@ -1,0 +1,58 @@
+# Build artifacts
+/target
+
+# Editor swap/backup files
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Local MCP config (contains machine-specific paths)
+.mcp.json
+
+# Local gateway configuration
+alewo.toml
+
+# npm binary artifacts (downloaded during postinstall)
+npm/bin/
+npm/native/
+
+# Local build, runtime, and credentials
+/.venv/
+/.build-tmp/
+/.toolchain/
+/dist/
+/logs/
+/plugins/
+/runtime/
+/tunnel/
+/mcp-sessions/
+client.token
+oauth-origin
+oauth-password.json
+oauth-sessions.json
+online.json
+/settings.json
+/installation.json
+/gateway.log
+/gateway.pid
+/operator.lock
+/.env
+/.env.*
+!/.env.example
+
+# Benchmark dependencies, fixtures, and caches
+/benchmarks/bin/
+/benchmarks/source/
+/benchmarks/.venv/
+/benchmarks/tokenizer-cache/
+/benchmarks/catalog-1m.json
+/benchmarks/catalog-2m.json
+**/__pycache__/

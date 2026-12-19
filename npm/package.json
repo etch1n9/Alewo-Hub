@@ -1,0 +1,37 @@
+{
+  "name": "alewo-hub",
+  "version": "1.1.0",
+  "description": "Code Mode MCP Gateway \u2014 collapses N servers x M tools into 2 tools",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "gateway",
+    "ai",
+    "claude",
+    "code-mode"
+  ],
+  "license": "FSL-1.1-ALv2",
+  "bin": {
+    "alewo-hub": "cli.js"
+  },
+  "scripts": {
+    "postinstall": "node install.js"
+  },
+  "files": [
+    "install.js",
+    "cli.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ]
+}
