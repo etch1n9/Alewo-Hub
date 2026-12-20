@@ -7,6 +7,7 @@ All notable changes to Alewo-Hub will be documented in this file.
 ### Added
 
 - `start-server.sh` and `stop-server.sh`, with the command `up`: one step starts the gateway, connects Claude Code and Codex on this device and opens the public endpoint. A gateway running without public access is restarted.
+- `/alewo-hub start` does the same from Claude Code and Codex, and `/alewo-hub stop` closes everything.
 
 ## [1.1.0] - 2026-12-19
 

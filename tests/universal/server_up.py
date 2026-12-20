@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 import alewo_hub_control as control
+import alewo_hub_skill as skill
 import alewo_hub_wizard as wizard
 
 URL = "http://127.0.0.1:7777/mcp"
@@ -67,6 +68,12 @@ class ServerUpTest(unittest.TestCase):
 
     def test_the_token_is_never_printed(self):
         self.assertNotIn("secret", self.up())
+
+    def test_the_chat_command_starts_everything(self):
+        for client in ("claude", "codex"):
+            text = skill.content(client, "/opt/alewo-hub")
+            self.assertIn("| `start` | `CLI up`", text)
+            self.assertIn("outside it", text)
 
     def test_a_changed_token_is_noticed(self):
         self.save("claude")

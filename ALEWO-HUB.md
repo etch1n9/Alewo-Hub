@@ -28,6 +28,8 @@ Run `./scripts/alewo-hub manage` for plugin management and client registration. 
 
 `./start-server.sh` starts the gateway, connects the clients installed on this device with their local token, opens the public endpoint and prints its URL after verification. Running it again keeps a working endpoint. Local clients need no password. Remote clients use the online password you chose; it is stored only as a hash on the server device. The public URL changes when a new tunnel is opened, for example after a reboot. `./stop-server.sh` stops both.
 
+In a chat, `/alewo-hub start` and `/alewo-hub stop` do the same (`$alewo-hub start` in Codex). `client-skill claude codex` installs or updates these commands.
+
 ### Connect a client
 
 | Use | Endpoint | Connect |

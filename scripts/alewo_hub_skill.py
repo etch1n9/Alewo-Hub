@@ -30,10 +30,22 @@ The first word of the request selects the command. Without one, show this table 
 | `check <folder or zip>` | `CLI plugin check <path>`. This runs the plugin, so only check code the user trusts. |
 | `pack <folder>` | `CLI plugin pack <folder>` |
 | `status`, `doctor`, `logs` | `CLI status`, `CLI doctor`, `CLI logs`. Explain each problem and its fix. |
-| `start`, `stop` | `CLI start`, `CLI stop`. Stop also closes public access. |
+| `start` | `CLI up` starts the gateway, connects the local clients and opens public access. See "Start and stop". |
+| `stop` | `CLI stop` closes public access and the gateway. See "Start and stop". |
 | `online`, `offline` | `CLI online`, `CLI offline`. Going online makes every plugin reachable with the password, so confirm it first. |
 | `revoke` | `CLI revoke` signs out every remote client. Confirm first. |
 | `password` | Ask the user to run `CLI password` in their own terminal. Never accept a password in the chat. |
+
+## Start and stop
+
+- `start` and `stop` are explicit requests, so run them without asking again. Both work while the gateway is down.
+- `CLI up` can take three minutes. Wait for it, then give the user the local and the online URL it printed.
+- If your commands run in a sandbox, ask to run `CLI up` outside it. A gateway started inside a sandbox ends with the
+  command. Afterwards run `CLI status` as a separate command to confirm that it is still running.
+- Local clients need no password. If the tools are missing in this session, the user reconnects Alewo-Hub with `/mcp` or
+  opens a new session. Remote clients use the online password. Never ask for it or repeat it in the chat.
+- The online URL can change at each start. Remote clients then need the new URL.
+- After `stop`, the plugins are unavailable to every client until the next start.
 
 ## Use the plugins
 
