@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 import time
 import tomllib
@@ -158,6 +159,41 @@ def online(operator, home):
         operator, home, config,
         request_tunnel_account=(lambda directory: prepare_tunnel_account(operator, directory))
         if sys.stdin.isatty() else None))
+
+
+def up(operator, home):
+    """Start everything: the gateway, the clients on this device, and public access."""
+    from alewo_hub_wizard import CLIENT_NAMES, client_connected, configure_client
+
+    require((home / "settings.json").is_file(), "not installed yet; run ./scripts/alewo-hub once")
+    config = operator.state(home)
+    operator.localize_config(home, config)
+    running = operator.gateway_pid(home, config)
+    if running and config.get("online_oauth"):
+        arguments = Path(f"/proc/{running}/cmdline").read_bytes().split(b"\0")
+        if b"--oauth-home" not in arguments:
+            print("The running gateway was started without public access. Restarting it…", flush=True)
+            operator.stop_gateway(home, config)
+    operator.start(home, config)
+    url = operator.endpoint(config)
+    print(f"Local MCP      {url}", flush=True)
+
+    token = (home / "client.token").read_text().strip()
+    failed = False
+    for client in ("claude", "codex"):
+        if not shutil.which(client):
+            print(f"{CLIENT_NAMES[client]:<14} not installed, skipped")
+            continue
+        try:
+            if not client_connected(client, url, token):
+                configure_client(client, url, token)
+                require(client_connected(client, url, token), "the connection was not saved")
+            print(f"{CLIENT_NAMES[client]:<14} connected", flush=True)
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            failed = True
+            print(f"{CLIENT_NAMES[client]:<14} {error}", flush=True)
+    online(operator, home)
+    require(not failed, "a client could not be connected; see above")
 
 
 def offline(operator, home):

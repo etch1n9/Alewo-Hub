@@ -24,6 +24,10 @@ On the client device, add the displayed HTTPS URL as a Streamable HTTP connector
 
 Run `./scripts/alewo-hub manage` for plugin management and client registration. To install a package, open **Plugin MCP**, choose **Pasang arsip ZIP**, enter the path and review the package plan. The wizard verifies the reviewed archive checksum again before launching it. If the package declares secrets, the installer prompts privately.
 
+### Start and stop everything
+
+`./start-server.sh` starts the gateway, connects the clients installed on this device with their local token, opens the public endpoint and prints its URL after verification. Running it again keeps a working endpoint. Local clients need no password. Remote clients use the online password you chose; it is stored only as a hash on the server device. The public URL changes when a new tunnel is opened, for example after a reboot. `./stop-server.sh` stops both.
+
 ### Connect a client
 
 | Use | Endpoint | Connect |
@@ -74,7 +78,8 @@ The command builds an [Alewo Native plugin](PLUGIN-SDK.md#alewo-native), checks 
 | `plugin install`, `update`, `list`, `info`, `enable`, `disable`, `uninstall` | Manage plugins. A failed update keeps the previous version. |
 | `online`, `offline` | Open or close password-protected public access |
 | `password`, `revoke` | Change the password, or sign out every remote client |
-| `start`, `stop` | Control the gateway. `stop` also closes public access. |
+| `up` | Start the gateway, connect Claude Code and Codex on this device, and open public access. `./start-server.sh` runs it. |
+| `start`, `stop` | Control the gateway. `stop` also closes public access. `./stop-server.sh` runs it. |
 
 In a chat, `/alewo-hub do <task>` carries out a task with the installed plugins.
 

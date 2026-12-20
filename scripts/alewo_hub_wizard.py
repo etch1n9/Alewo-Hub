@@ -17,6 +17,7 @@ import socket
 import subprocess
 import sys
 import time
+import tomllib
 from pathlib import Path
 
 import alewo_hub_install
@@ -200,6 +201,24 @@ def configure_client(client, url, token):
         name = codex_write(binary, config, {"url": url, "http_headers": {"Authorization": authorization}})
     private_config(config)
     return name
+
+
+def client_connected(client, url, token):
+    """Whether the client's own configuration already holds this gateway and token."""
+    authorization = f"Bearer {token}"
+    try:
+        if client == "claude":
+            config = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home()).expanduser() / ".claude.json"
+            entries = json.loads(config.read_text()).get("mcpServers") or {}
+            return any(entry.get("url") == url and (entry.get("headers") or {}).get("Authorization") == authorization
+                       for entry in entries.values())
+        config = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser() / "config.toml"
+        entries = tomllib.loads(config.read_text()).get("mcp_servers") or {}
+        return any(entry.get("url") == url and entry.get("enabled", True)
+                   and (entry.get("http_headers") or {}).get("Authorization") == authorization
+                   for entry in entries.values())
+    except (FileNotFoundError, ValueError):
+        return False
 
 
 def connect_clients(operator, home, url, token):

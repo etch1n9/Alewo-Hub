@@ -47,6 +47,13 @@ Alewo-Hub starts without plugins. You choose what to add.
 
 Linux with Python 3.11 or newer. `alewo-hub doctor` checks an installation.
 
+After the installation, one command starts everything and one stops it:
+
+```sh
+./start-server.sh   # gateway, Claude Code and Codex connected, public HTTPS endpoint printed
+./stop-server.sh    # closes the public endpoint and the gateway
+```
+
 [Operator guide](ALEWO-HUB.md) · [Plugin SDK](PLUGIN-SDK.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 ## License

@@ -443,6 +443,7 @@ def main():
     configure.add_argument("--port", type=int)
     configure.add_argument("--binary")
     configure.add_argument("--skills", nargs="+", choices=("claude", "codex"))
+    actions.add_parser("up", help="start the gateway, connect local clients and open public access")
     actions.add_parser("start")
     actions.add_parser("status")
     actions.add_parser("stop")
@@ -549,7 +550,7 @@ def main():
                 from alewo_hub_tunnel import stop
                 stop(sys.modules[__name__], home)
                 stop_gateway(home, config)
-            elif args.action in ("online", "offline", "password", "revoke"):
+            elif args.action in ("up", "online", "offline", "password", "revoke"):
                 getattr(control, args.action)(sys.modules[__name__], home)
             else:
                 gateway = Path(state(home)["binary"])
